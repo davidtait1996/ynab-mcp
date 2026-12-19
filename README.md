@@ -1,5 +1,8 @@
 # YNAB connector for Claude
 
+[![CI](https://github.com/davidtait1996/ynab-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/davidtait1996/ynab-mcp/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A self-hosted **remote MCP server** that gives Claude **read-only** access to a [YNAB](https://www.ynab.com/) budget: accounts, categories, monthly summaries, payees and transactions. You can then ask Claude things like *"How much is left in Groceries this month?"* or *"What did I spend on takeaways since October, and which payees were the biggest?"*
 
 It's written in TypeScript, runs in a hardened Docker container, and is reached over an HTTPS tunnel. It runs its own small **OAuth 2.1 authorization server** with a password-gated sign-in page, so only its owner can connect it to Claude. No tool can change anything in YNAB.
