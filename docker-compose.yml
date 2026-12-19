@@ -1,0 +1,22 @@
+services:
+  ynab-mcp:
+    build: .
+    image: ynab-mcp:latest
+    container_name: ynab-mcp
+    restart: unless-stopped
+    env_file: .env
+    # Only reachable from this machine; the HTTPS tunnel is the way in from outside.
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8787}:3000"
+    volumes:
+      - ynab-mcp-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  ynab-mcp-data:
